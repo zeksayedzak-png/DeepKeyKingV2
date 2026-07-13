@@ -1,7 +1,6 @@
 -- =====================================================
 -- 🕵️ ULTIMATE SCRIPT EXTRACTOR + GRABBER
--- ⚡ يجلب السكريبت، ينفذه، ويأخذ الكود النظيف بعد التنفيذ
--- 📱 واجهة سوداء قابلة للسحب باللمس
+-- M
 -- =====================================================
 
 local Players = game:GetService("Players")
@@ -9,7 +8,6 @@ local UserInputService = game:GetService("UserInputService")
 local LocalPlayer = Players.LocalPlayer
 
 -- =====================================================
--- واجهة المستخدم
 -- =====================================================
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "UltimateExtractor"
@@ -26,7 +24,7 @@ MainFrame.ClipsDescendants = true
 MainFrame.Parent = ScreenGui
 Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 16)
 
--- شريط العنوان
+-- M
 local TitleBar = Instance.new("Frame")
 TitleBar.Size = UDim2.new(1, 0, 0, 40)
 TitleBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
@@ -45,7 +43,7 @@ TitleLabel.TextSize = 15
 TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
 TitleLabel.Parent = TitleBar
 
--- زر الإغلاق
+-- M
 local CloseBtn = Instance.new("TextButton")
 CloseBtn.Size = UDim2.new(0, 32, 0, 32)
 CloseBtn.Position = UDim2.new(1, -38, 0, 4)
@@ -56,7 +54,7 @@ CloseBtn.Font = Enum.Font.GothamBold
 CloseBtn.TextSize = 18
 CloseBtn.Parent = TitleBar
 
--- حقل الرابط
+-- M
 local UrlInput = Instance.new("TextBox")
 UrlInput.Size = UDim2.new(0.9, 0, 0, 45)
 UrlInput.Position = UDim2.new(0.05, 0, 0.2, 0)
@@ -69,7 +67,7 @@ UrlInput.Text = ""
 UrlInput.Parent = MainFrame
 Instance.new("UICorner", UrlInput).CornerRadius = UDim.new(0, 10)
 
--- زر التنفيذ
+-- M
 local StartBtn = Instance.new("TextButton")
 StartBtn.Size = UDim2.new(0.9, 0, 0, 45)
 StartBtn.Position = UDim2.new(0.05, 0, 0.5, 0)
@@ -81,7 +79,7 @@ StartBtn.TextSize = 18
 StartBtn.Parent = MainFrame
 Instance.new("UICorner", StartBtn).CornerRadius = UDim.new(0, 10)
 
--- زر النسخ
+-- Mm
 local CopyBtn = Instance.new("TextButton")
 CopyBtn.Size = UDim2.new(0.9, 0, 0, 40)
 CopyBtn.Position = UDim2.new(0.05, 0, 0.72, 0)
@@ -93,7 +91,7 @@ CopyBtn.TextSize = 14
 CopyBtn.Parent = MainFrame
 Instance.new("UICorner", CopyBtn).CornerRadius = UDim.new(0, 10)
 
--- حالة البرنامج
+-- Mmm
 local StatusLabel = Instance.new("TextLabel")
 StatusLabel.Size = UDim2.new(0.9, 0, 0, 30)
 StatusLabel.Position = UDim2.new(0.05, 0, 0.9, 0)
@@ -105,13 +103,13 @@ StatusLabel.TextSize = 12
 StatusLabel.Parent = MainFrame
 
 -- =====================================================
--- المتغيرات
+-- Mk
 -- =====================================================
 local fetchedCode = ""
 local cleanCode = ""
 
 -- =====================================================
--- نظام السحب باللمس
+-- M
 -- =====================================================
 local dragData = {dragging = false, startPos = nil, startMouse = nil}
 
@@ -141,14 +139,14 @@ UserInputService.InputEnded:Connect(function(input)
 end)
 
 -- =====================================================
--- زر الإغلاق
+-- Mj
 -- =====================================================
 CloseBtn.MouseButton1Click:Connect(function()
     ScreenGui:Destroy()
 end)
 
 -- =====================================================
--- زر التنفيذ والاستخراج
+-- Mm
 -- =====================================================
 StartBtn.MouseButton1Click:Connect(function()
     local url = UrlInput.Text
@@ -170,12 +168,12 @@ StartBtn.MouseButton1Click:Connect(function()
         StatusLabel.Text = "✅ Code fetched! Executing..."
         StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
         
-        -- محاولة تنفيذ الكود وتسجيله
+        -- Mh
         local func, err = loadstring(fetchedCode)
         if func then
-            -- تخزين الكود النظيف
+            -- Hg
             cleanCode = fetchedCode
-            -- تنفيذ الكود
+            -- Gg
             local execSuccess, execErr = pcall(func)
             if execSuccess then
                 StatusLabel.Text = "✅ Executed successfully! Code saved."
@@ -195,7 +193,7 @@ StartBtn.MouseButton1Click:Connect(function()
 end)
 
 -- =====================================================
--- زر النسخ
+-- Bvv
 -- =====================================================
 CopyBtn.MouseButton1Click:Connect(function()
     if cleanCode ~= "" then
@@ -209,12 +207,12 @@ CopyBtn.MouseButton1Click:Connect(function()
 end)
 
 -- =====================================================
--- مراقبة السكريبتات المنفذة في الخلفية
+-- Da
 -- =====================================================
 local function hookLoadstring()
     local oldLoadstring = loadstring
     loadstring = function(code, chunkname)
-        -- تسجيل الكود المنفذ
+        -- Gd
         if code and #code > 10 then
             cleanCode = code
             print("📜 Script captured:", chunkname or "anonymous")
